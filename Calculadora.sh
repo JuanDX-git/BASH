@@ -30,7 +30,7 @@ do
                 resultado=$(echo "scale=2; $num1 / $num2" | bc)
                 echo "El resultado de la división es: $resultado"
             else
-                echo "Error: No se puede dividir por cero indeterminacion."
+                echo "Error: No se puede dividir por cero."
             fi
             ;;
         *)

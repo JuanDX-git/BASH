@@ -1,0 +1,39 @@
+Calculadora IMC
+
+#!/bin/bash
+
+echo "CALCULADORA IMC"
+
+echo "Peso (Kg):"
+read peso
+
+echo "Altura (metros):"
+read altura
+
+# Usamos awk para el cálculo (más compatible con emuladores en línea)
+# Nota los espacios después de echo y alrededor de los comandos
+imc=$(echo "$peso $altura" | awk '{print $1 / ($2 * $2)}')
+
+echo "TU IMC ES $imc"
+
+
+#!/bin/bash
+
+echo "=== CONVERSOR TEMPERATURA ==="
+echo "1. Celsius a Fahrenheit"
+echo "2. Fahrenheit a Celsius"
+
+read -p "Elige 1 o 2: " opcion
+
+if [ "$opcion" -eq 1 ]; then
+    echo "Ingresa grados Celsius:"
+    read celsius
+    # Nota: printf "%.3f", sin espacio antes de la coma
+    fahrenheit=$(echo "$celsius" | awk '{printf "%.3f", ($1 * 9 / 5) + 32}')
+    echo "$celsius °C = $fahrenheit °F"
+else
+    echo "Ingresa grados Fahrenheit:"
+    read fahrenheit
+    celsius=$(echo "$fahrenheit" | awk '{printf "%.3f", ($1 - 32) * 5 / 9}')
+    echo "$fahrenheit °F = $celsius °C"
+fi

@@ -1,0 +1,101 @@
+CALCULADORA EN BASH 
+
+Juan David Carvajal Ariza / 20251107066 
+Elementos Computacionales 
+
+#!/bin/bash
+
+# Creamos una variable para el control del bucle
+opcion=0
+
+# Mientras la opción no sea 5 (Salir)
+while [ "$opcion" -ne 5 ]; do
+    echo "=== CALCULADORA EN BASH ==="
+    echo "1. Sumar"
+    echo "2. Restar"
+    echo "3. Multiplicar"
+    echo "4. Dividir"
+    echo "5. Salir"
+    read -p "Selecciona una opcion: " opcion
+
+    case "$opcion" in
+
+        1) 
+            echo "elemento1"
+            read elemento1
+            #Pide elemento 1
+
+            echo "elemento2"
+            read elemento2
+            #Pide segundo elemento
+
+            suma=$(echo "$elemento1 $elemento2" | awk '{print $1 + $2}')
+            #Algoritmo para la Suma o Codigo
+
+            echo "TU SUMA ES $suma"
+            #Resultado
+            ;;
+
+        2) 
+            echo "numero1"
+            read numero1
+            #Pide primer elemento 
+
+            echo "numero2"
+            read numero2
+            #Pide Segundo elemento 
+
+            resta=$(echo "$numero1 $numero2" | awk '{print $1 - $2}')
+            #Algoritmo para la resta
+
+            echo "TU RESTA ES $resta"
+            #Resultado de la Resta
+            ;;
+
+        3) 
+            echo "multiplicando"
+            read multiplicando 
+            #Pide el numero a multiplicar
+
+            echo "multiplicador"
+            read multiplicador
+            #Numero por el cual se va a multiplicar
+
+            multiplicacion=$(echo "$multiplicando $multiplicador" | awk '{print $1 * $2}')
+            #Algoritmo para laa multiplicacion
+
+            echo "TU PRODUCTO ES $multiplicacion"
+            #Producto de los numeros 
+            ;;
+
+        4) 
+            echo "numerador"
+            read numerador 
+            #Pide el numerador
+
+            echo "denominador"
+            read denominador
+            #Pide el denominador
+
+            #Validacion del denominador diferente de 0
+            if [ "$denominador" = "0" ]; then
+                echo "ERROR DIVISION POR CERO, OPERACION NO DEFINIDA EN EL DENOMINADOR"
+            else
+                division=$(echo "$numerador $denominador" | awk '{printf "%.4f", $1 / $2}')
+                echo "EL RESULTADO DE LA DIVISION ES $division"
+            fi
+            ;;
+            #Algoritmo para la division
+
+        5) 
+            echo "Saliendo de la Calculadora Buena Suerte"
+            #Opcion para salir de la Calculadora
+            ;;
+
+        *) 
+            echo "Opcion no valida, intenta de nuevo"
+            # Validador de Opciones
+            ;;
+
+    esac
+done
